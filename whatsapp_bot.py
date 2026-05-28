@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 WhatsApp AI Bot - Gemini se auto-reply
@@ -11,10 +12,10 @@ import json
 app = Flask(__name__)
 
 # ============ APNI DETAILS YAHAN ============
-PHONE_NUMBER_ID = "1067333586470760"
-ACCESS_TOKEN = "EAANqHbyZB3xwBRvnkoZC6fExW8ZAKaLBxtj37tV5yTpxLdO7wZCS6URxC11EMOzyRMbvjgFFvnFlxRAuZB26aKEQuZC44GXUGDwGZB6F2ZBo8I0ZBAdsigmxszZCc24RNxM6PAwKiFaYKYurAHKjjAGIINRp9MQBwLEiJ71ZChWnPDWtBdlkZC1yGCNA5ZB9ZCuJSk3X3v2HKi3qv4gwc5JP4nCLud7vZAA1H5ExTbkSehHg0OFZBzmZCWClJRxwduUW8iPX2ietnE1S0ENkwDjXKZBaF87wZACVE75"
-GEMINI_API_KEY = "AIzaSyD4xnzMIrO-WAteLM0pKPZStUWQUHyJVWk"
-VERIFY_TOKEN = "merabot123"  # Webhook verify ke liye
+PHONE_NUMBER_ID = os.environ.get("PHONE_NUMBER_ID")
+ACCESS_TOKEN = os.environ.get("ACCESS_TOKEN")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+VERIFY_TOKEN = os.environ.get("VERIFY_TOKEN")  # Webhook verify ke liye
 # ============================================
 
 GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={GEMINI_API_KEY}"
